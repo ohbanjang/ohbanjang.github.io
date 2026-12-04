@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>팔도오반장 · 진주 집 이야기 | 센트럴온나라부동산</title>
+<meta name="description" content="진주 집 이야기, 현장 기준으로 전합니다. 아파트·주택·상가 매물, 실거래, 분양정보 — 센트럴온나라부동산 소장 오도영">
+<meta property="og:title" content="팔도오반장 · 진주 집 이야기">
+<meta property="og:description" content="진주 아파트·주택·상가 매물 및 분양 상담 | 센트럴온나라부동산">
+<meta property="og:image" content="profile.jpg">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --bg: #FAF6EE;
+    --bg-warm: #F2EBD9;
+    --card: #FFFFFF;
+    --ink: #2C2520;
+    --ink-soft: #6F655D;
+    --line: #E8DFCE;
+    --butter: #F7DC6F;
+    --butter-soft: #FFF5C8;
+    --terracotta: #A84A38;
+    --terracotta-soft: #F9EAE6;
+    --sage: #3D6B52;
+    --sage-soft: #EAF3ED;
+    --kakao: #FEE500;
+    --shadow: 0 10px 28px rgba(44, 37, 32, 0.05);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
+  /* Top Instagram-style Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 246, 238, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .handle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .avatar-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, #F7DC6F, #E07A5F, #A84A38);
+    flex-shrink: 0;
+  }
+  .avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+  .handle-id {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .handle-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pill-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pill-btn.admin-on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .dot-count {
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 999px;
+  }
+
+  /* Hero Editorial Card */
+  .hero {
+    padding: 16px 16px 12px;
+  }
+  .editorial-card {
+    background: linear-gradient(160deg, #FFFDF8 0%, #F4ECDC 100%);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+  }
+  .ed-eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--terracotta);
+    margin-bottom: 8px;
+  }
+  .ed-title {
+    margin: 0 0 10px;
+    font-size: 23px;
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .ed-title mark {
+    background: linear-gradient(to top, var(--butter) 42%, transparent 42%);
+    color: inherit;
+    padding: 0 2px;
+  }
+  .bio-lines {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0 0 16px;
+    line-height: 1.65;
+  }
+  .bio-lines strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .cta-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .btn-main {
+    border: none;
+    border-radius: 14px;
+    padding: 13px 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-butter {
+    background: var(--butter);
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(247, 220, 111, 0.45);
+  }
+  .btn-ink {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-kakao {
+    background: var(--kakao);
+    color: #191919;
+  }
+  .quick-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .q-btn {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Notice Ribbon */
+  .ribbon-wrap {
+    padding: 0 16px 14px;
+  }
+  .ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--terracotta-soft);
+    border: 1px solid #EED3CC;
+    border-radius: 16px;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+  .ribbon-badge {
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  /* Instagram Highlights Strip */
+  .highlights {
+    padding: 4px 16px 14px;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .highlights::-webkit-scrollbar { display: none; }
+  .hl-item {
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .hl-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 10px rgba(44, 37, 32, 0.04);
+  }
+  .hl-item.active .hl-circle {
+    border-color: var(--terracotta);
+    background: var(--butter-soft);
+    transform: translateY(-2px);
+  }
+  .hl-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .hl-item.active .hl-label { color: var(--ink); }
+
+  /* Search & Area Filter */
+  .section {
+    padding: 0 16px 20px;
+  }
+  .search-panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .search-box {
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .search-box input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 12px 10px 34px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .search-box input:focus {
+    border-color: var(--ink);
+    background: #fff;
+  }
+  .search-ico {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    opacity: 0.6;
+  }
+  .area-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .area-chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .area-chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .feed-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 2px 12px;
+  }
+  .feed-title {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .feed-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .feed-count {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .feed-count strong { color: var(--terracotta); }
+  .add-prop-btn {
+    border: none;
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Admin Bar */
+  .admin-banner {
+    display: none;
+    background: var(--butter-soft);
+    border: 1px solid #EBD37C;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+  }
+  .admin-banner.show { display: block; }
+  .kakao-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .kakao-row input {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .kakao-row button {
+    border: none;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Property Feed Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .prop-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .prop-card.sold { opacity: 0.65; }
+  .prop-thumb {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+  }
+  .prop-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  .b-sage { background: var(--sage-soft); color: var(--sage); }
+  .b-terra { background: var(--terracotta-soft); color: var(--terracotta); }
+  .b-butter { background: var(--butter-soft); color: #8A6500; }
+  .b-warm { background: var(--bg-warm); color: var(--ink-soft); }
+  .b-sold { background: #333; color: #fff; }
+  .prop-area {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .prop-title {
+    margin: 8px 0 4px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .prop-meta {
+    font-size: 12px;
+    color: var(--terracotta);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .prop-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .prop-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .prop-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .prop-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+  .admin-row {
+    display: flex;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .adm-btn {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 6px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .adm-btn.danger {
+    color: var(--terracotta);
+    background: var(--terracotta-soft);
+    border-color: #EED3CC;
+  }
+
+  /* Footer */
+  .footer {
+    margin: 4px 16px 20px;
+    padding: 18px;
+    background: var(--bg-warm);
+    border-radius: var(--radius);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .footer strong { color: var(--ink); }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .footer-link {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* Bottom Bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: rgba(255, 253, 248, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bottom-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .tab-btn .ico { font-size: 18px; line-height: 1.1; }
+  .tab-btn.highlight { color: var(--ink); }
+  .tab-btn.highlight .ico {
+    background: var(--butter);
+    color: var(--ink);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-top: -6px;
+    box-shadow: 0 3px 10px rgba(247, 220, 111, 0.55);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(44, 37, 32, 0.5);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; }
+  }
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #FFFDF8;
+    border-radius: 24px;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+  }
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .modal-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--butter-soft);
+    color: #8A6500;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .modal-title { margin: 0; font-size: 18px; font-weight: 800; }
+  .modal-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+  .close-btn {
+    border: none;
+    background: var(--bg-warm);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mode-tab {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 11px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .mode-tab span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.75;
+    margin-top: 2px;
+  }
+  .mode-tab.active {
+    background: var(--butter);
+    border-color: var(--butter);
+    color: var(--ink);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--ink);
+  }
+  .photo-preview {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 6px;
+    border: 1px solid var(--line);
+    display: none;
+  }
+  .submit-btn {
+    width: 100%;
+    border: none;
+    background: var(--ink);
+    color: #fff;
+    padding: 13px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .req-item {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .req-item strong { display: block; margin-bottom: 3px; }
+  .req-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .kakao-send-btn {
+    flex: 1;
+    border: none;
+    background: var(--kakao);
+    color: #191919;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 80;
+    display: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    white-space: nowrap;
+  }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="handle">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img src="profile.jpg" alt="오도영 소장">
+          </div>
+        </div>
+        <div>
+          <div class="handle-id">@_ohbanjang</div>
+          <div class="handle-sub">팔도오반장 · 센트럴온나라부동산</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="https://open.kakao.com/o/sCpE6Hqh" target="_blank" rel="noopener" style="background:var(--kakao); border-color:#eed300;">💬 카톡 상담</a>
+        <button class="pill-btn" id="openInboxBtn" type="button">의뢰함 <span class="dot-count" id="reqCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="editorial-card">
+        <div class="ed-eyebrow">ohbanjang jinju</div>
+        <h1 class="ed-title">진주 집 이야기,<br><mark>현장 기준으로</mark> 전합니다.</h1>
+        <p class="bio-lines">
+          🏡 아파트 · 주택 · 상가 | 매물 · 실거래 · 분양정보<br>
+          🌷 <strong>센트럴온나라부동산</strong> · 소장 오도영
+        </p>
+
+        <div class="cta-pair">
+          <button class="btn-main btn-butter" type="button" onclick="openForm('sell')">🏠 매물 내놓기</button>
+          <button class="btn-main btn-ink" type="button" onclick="openForm('buy')">🔍 매물 찾아주세요</button>
+        </div>
+
+        <div class="quick-links">
+          <a class="q-btn" href="tel:01044117297">📞 전화</a>
+          <a class="q-btn" href="https://open.kakao.com/o/sCpE6Hqh" target="_blank" rel="noopener">💬 카톡</a>
+          <a class="q-btn" href="https://blog.naver.com/ohgilldong" target="_blank" rel="noopener">📝 블로그</a>
+          <a class="q-btn" href="https://www.instagram.com/_ohbanjang/" target="_blank" rel="noopener">📸 인스타</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon-wrap">
+      <a class="ribbon" href="https://naver.me/5NeXLnfj" target="_blank" rel="noopener">
+        <span><span class="ribbon-badge">12/18 예정</span> 엘리프 진주 모델하우스 관심고객 등록</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- Instagram Highlights Style Category Strip -->
+    <div class="highlights" id="hlStrip">
+      <button class="hl-item active" data-type="all" type="button">
+        <div class="hl-circle">✨</div>
+        <span class="hl-label">전체매물</span>
+      </button>
+      <button class="hl-item" data-type="분양권" type="button">
+        <div class="hl-circle">🌿</div>
+        <span class="hl-label">신축·분양권</span>
+      </button>
+      <button class="hl-item" data-type="아파트" type="button">
+        <div class="hl-circle">🏢</div>
+        <span class="hl-label">아파트</span>
+      </button>
+      <button class="hl-item" data-type="전세" type="button">
+        <div class="hl-circle">🔑</div>
+        <span class="hl-label">전세</span>
+      </button>
+      <button class="hl-item" data-type="월세" type="button">
+        <div class="hl-circle">🪙</div>
+        <span class="hl-label">월세·상가</span>
+      </button>
+    </div>
+
+    <section class="section" id="listings">
+      <div class="admin-banner" id="adminBanner">
+        <strong>⚙️ 소장님 관리 모드</strong> — 각 매물을 수정·거래완료·삭제할 수 있어요. 아래에 카카오톡 오픈채팅 주소를 저장해 두시면 의뢰 접수 시 카톡으로 바로 연결됩니다.
+        <div class="kakao-row">
+          <input id="kakaoUrlInput" type="url" placeholder="https://open.kakao.com/o/... 오픈채팅 링크 입력">
+          <button type="button" onclick="saveKakaoUrl()">저장</button>
+        </div>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input id="searchInput" type="search" placeholder="단지명, 동네, 키워드 검색 (예: 중흥, 데시앙, 이지더원, 6억)">
+        </div>
+        <div class="area-row" id="areaChips">
+          <button class="area-chip active" data-area="all" type="button">진주 전체</button>
+          <button class="area-chip" data-area="충무공동" type="button">충무공동(혁신)</button>
+          <button class="area-chip" data-area="가좌동" type="button">가좌동</button>
+          <button class="area-chip" data-area="초전동" type="button">초전동</button>
+          <button class="area-chip" data-area="판문동" type="button">판문동</button>
+          <button class="area-chip" data-area="상대동" type="button">상대동</button>
+        </div>
+      </div>
+
+      <div class="feed-head">
+        <div class="feed-title">현장 확인 매물 피드</div>
+        <div class="feed-right">
+          <div class="feed-count">총 <strong id="matchCount">0</strong>건</div>
+        </div>
+      </div>
+
+      <div class="grid" id="propGrid"></div>
+    </section>
+
+    <section class="section" id="office-map" style="margin-top: 24px;">
+      <div class="editorial-card" style="padding: 18px 20px;">
+        <div class="ed-eyebrow" style="margin-bottom: 6px;">OFFICE LOCATION</div>
+        <div style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">📍 센트럴온나라부동산중개사무소 오시는 길</div>
+        <div style="font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 12px;">
+          경상남도 진주시 에나로175번길 12<br>
+          (충무공동 298, 중흥S클래스 센트럴시티 3BL 1030호)<br>
+          ☎ 010-4411-7297 · 055-741-4680
+        </div>
+        <div class="cta-pair" style="margin-bottom: 0;">
+          <a class="btn-main btn-butter" href="https://place.map.kakao.com/291036873" target="_blank" rel="noopener">🗺️ 카카오맵 길찾기</a>
+          <a class="btn-main btn-ink" href="tel:01044117297">📞 바로 전화하기</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>센트럴온나라부동산중개사무소</strong> · 대표 오도영<br>
+      경상남도 진주시 에나로175번길 12 (중흥센트럴시티3단지 1030호)<br>
+      중개사무소 등록번호 48170-2023-00032 · 사업자 203-13-12027<br>
+      전화 010-4411-7297 · 055-748-8389 · @_ohbanjang
+      <div class="footer-links">
+        <a class="footer-link" href="https://open.kakao.com/o/sCpE6Hqh" target="_blank" rel="noopener">카톡 오픈채팅</a>
+        <a class="footer-link" href="https://blog.naver.com/ohgilldong" target="_blank" rel="noopener">네이버 블로그</a>
+        <a class="footer-link" href="https://www.instagram.com/_ohbanjang/" target="_blank" rel="noopener">인스타그램</a>
+        <a class="footer-link" href="https://44117297.neonet.co.kr/" target="_blank" rel="noopener">부동산뱅크 홈</a>
+      </div>
+    </footer>
+  </main>
+
+  <nav class="bottom-bar">
+    <div class="bottom-inner">
+      <a class="tab-btn" href="#listings"><span class="ico">🏡</span>매물피드</a>
+      <button class="tab-btn" type="button" onclick="openForm('sell')"><span class="ico">📝</span>의뢰하기</button>
+      <a class="tab-btn highlight" href="https://open.kakao.com/o/sCpE6Hqh" target="_blank" rel="noopener"><span class="ico">💬</span>카톡상담</a>
+      <a class="tab-btn" href="tel:01044117297"><span class="ico">📞</span>전화상담</a>
+      <a class="tab-btn" href="#office-map"><span class="ico">📍</span>오시는길</a>
+    </div>
+  </nav>
+
+  <!-- 소장님 매물 올리기/수정 모달 -->
+  <div class="modal-backdrop" id="propModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="modal-pill">소장님 매물 등록</span>
+          <h2 class="modal-title" id="propModalTitle">새 매물 올리기</h2>
+          <p class="modal-sub">올리신 매물은 피드 맨 위에 바로 올라갑니다.</p>
+        </div>
+        <button class="close-btn" type="button" onclick="closeModal('propModal')">×</button>
+      </div>
+
+      <form id="propForm">
+        <input type="hidden" id="pEditId">
+        <div class="field">
+          <label>매물 제목 *</label>
+          <input id="pTitle" type="text" required placeholder="예: 충무공동 중흥센트럴 34평 급매">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>지역 *</label>
+            <select id="pArea">
+              <option>충무공동</option>
+              <option>가좌동</option>
+              <option>초전동</option>
+              <option>판문동</option>
+              <option>상대동</option>
+              <option>진주 기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>분류 *</label>
+            <select id="pCategory">
+              <option>아파트</option>
+              <option>분양권</option>
+              <option>전세</option>
+              <option>월세</option>
+              <option>상가점포</option>
+              <option>주택·토지</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>거래 형태 *</label>
+            <select id="pDeal">
+              <option>매매</option>
+              <option>전세</option>
+              <option>월세</option>
+              <option>분양권</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>가격 *</label>
+            <input id="pPrice" type="text" required placeholder="예: 6억 5,000만">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>포인트 배지 (선택)</label>
+          <input id="pTag" type="text" placeholder="예: 급매, 로얄층, 풀옵션 (비우면 '추천매물')">
+        </div>
+
+        <div class="field">
+          <label>매물 설명 *</label>
+          <textarea id="pDesc" rows="3" required placeholder="입주시기, 방향, 수리 여부 등 특징을 적어주세요."></textarea>
+        </div>
+
+        <div class="field">
+          <label>대표 사진 첨부 (선택)</label>
+          <input id="pPhotoInput" type="file" accept="image/*">
+          <img id="pPhotoPreview" class="photo-preview" alt="미리보기">
+        </div>
+
+        <button class="submit-btn" type="submit">피드에 바로 올리기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 손님 의뢰 폼 모달 -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="modal-pill">팔도오반장 1:1 의뢰</span>
+          <h2 class="modal-title" id="modalHeading">간편 매물 내놓기 (매도·임대)</h2>
+          <p class="modal-sub">현장 기준으로 적정 시세를 함께 짚어 드립니다. (상세 동·호수 비공개)</p>
+        </div>
+        <button class="close-btn" type="button" onclick="closeModal('formModal')">×</button>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="tabSell" type="button" onclick="setMode('sell')">🏠 매도·임대<span>집·상가 내놓기</span></button>
+        <button class="mode-tab" id="tabBuy" type="button" onclick="setMode('buy')">🔍 매수·임차<span>맞춤 매물 찾기</span></button>
+      </div>
+
+      <form id="inquiryForm">
+        <div class="form-grid">
+          <div class="field">
+            <label>매물 종류</label>
+            <select id="fCategory">
+              <option>아파트</option>
+              <option>분양권</option>
+              <option>오피스텔</option>
+              <option>상가·사무실</option>
+              <option>주택·토지</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>거래 형태</label>
+            <select id="fDeal">
+              <option>매매</option>
+              <option>전세</option>
+              <option>월세</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="fLocLabel">매물 소재지 (단지명 / 주소)</label>
+          <input id="fLoc" type="text" required placeholder="예: 충무공동 중흥센트럴 34평 또는 라온프라이빗">
+        </div>
+
+        <div class="field">
+          <label id="fPriceLabel">희망 금액 (매매가 또는 보증금/월세)</label>
+          <input id="fPrice" type="text" required placeholder="예: 매매 6억 5,000 또는 전세 3억">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>의뢰인 성함</label>
+            <input id="fName" type="text" required placeholder="성함">
+          </div>
+          <div class="field">
+            <label>연락처</label>
+            <input id="fPhone" type="tel" required placeholder="010-0000-0000">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>입주가능시기 및 특이사항 (선택)</label>
+          <textarea id="fNote" rows="2" placeholder="예: 정상 입주 가능, 전세 안고 매매, 남향 로얄층 등"></textarea>
+        </div>
+
+        <button class="submit-btn" type="submit">접수하고 카톡으로 전달하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 매물 상세 모달 -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="modal-pill" id="dBadge">매물 상세</span>
+          <h2 class="modal-title" id="dTitle"></h2>
+          <p class="modal-sub" id="dArea"></p>
+        </div>
+        <button class="close-btn" type="button" onclick="closeModal('detailModal')">×</button>
+      </div>
+      <img id="dPhoto" class="photo-preview" style="max-height:220px; margin:0 0 12px;" alt="매물 사진">
+      <p id="dMeta" class="prop-meta" style="margin-bottom:6px;"></p>
+      <p id="dDesc" style="font-size:14px; margin:0 0 14px;"></p>
+      <div style="background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:14px;">
+        <div style="font-size:12px; color:var(--ink-soft); font-weight:700;">매물 가격</div>
+        <div id="dPrice" style="font-size:20px; font-weight:800; color:var(--ink);"></div>
+      </div>
+      <div class="cta-pair" style="margin-bottom:0;">
+        <a class="btn-main btn-butter" href="tel:01044117297">📞 바로 전화</a>
+        <button class="btn-main btn-ink" type="button" id="dInquireBtn">💬 카톡/의뢰 문의</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 의뢰함 모달 -->
+  <div class="modal-backdrop" id="inboxModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="modal-pill">의뢰함 · 카톡 연결</span>
+          <h2 class="modal-title">접수된 의뢰 목록</h2>
+          <p class="modal-sub">각 의뢰의 '카톡으로 보내기'를 누르면 내용이 복사되고 카톡 상담으로 바로 연결돼요.</p>
+        </div>
+        <button class="close-btn" type="button" onclick="closeModal('inboxModal')">×</button>
+      </div>
+      <div id="inboxList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_PROPERTIES = [
+  { id: "p0", title: "💚 엘리프 진주 (판문지구)", area: "판문동", category: "분양권", deal: "분양권", meta: "판문동 242-1 일원 · 588세대", price: "12/18(금) 오픈 예정", tag: "사전 관심고객", tagClass: "b-sage", desc: "84B(타워형)·84C(판상형) 유니트 비교 상담 및 관심고객 사전 등록 안내 중입니다." },
+  { id: "nb1", title: "진주혁신도시중흥S-클래스센트럴시티2단지", area: "충무공동", category: "아파트", deal: "매매", meta: "130.93㎡ · 203동 고/27층", price: "7억 6,000만", tag: "공원·사이강뷰", tagClass: "b-sage", desc: "시스템에어컨 2대, 공원뷰, 사이강뷰, 일조 좋은 로얄 세대입니다." },
+  { id: "nb2", title: "진주혁신도시중흥S-클래스센트럴시티2단지", area: "충무공동", category: "아파트", deal: "매매", meta: "130.93㎡ · 203동 고/27층", price: "7억 8,000만", tag: "시스템에어컨풀", tagClass: "b-butter", desc: "시스템에어컨 풀옵션, 입주 협의 가능합니다." },
+  { id: "nb3", title: "진주혁신도시중흥S-클래스센트럴시티2단지", area: "충무공동", category: "아파트", deal: "매매", meta: "130.93㎡ · 206동 11/32층", price: "8억", tag: "로얄강변뷰", tagClass: "b-sage", desc: "로얄 강변뷰, 시스템에어컨 풀옵션, 빠른 입주 가능합니다." },
+  { id: "nb4", title: "진주혁신도시중흥S-클래스센트럴시티2단지", area: "충무공동", category: "아파트", deal: "매매", meta: "151.73㎡ · 208동 고/30층", price: "12억", tag: "대형·강변뷰", tagClass: "b-terra", desc: "대형 평형 강변뷰! 에어컨 3대, 식세기, 인덕션 포함." },
+  { id: "nb5", title: "진주혁신도시중흥S-클래스센트럴시티3단지", area: "충무공동", category: "아파트", deal: "매매", meta: "114.48㎡ · 302동 저/31층", price: "6억 7,000만", tag: "단지 추천", tagClass: "b-butter", desc: "엘리베이터 2개동, 생활 편리, 1~2월 입주 가능합니다." },
+  { id: "nb6", title: "진주혁신도시중흥S-클래스센트럴시티3단지", area: "충무공동", category: "아파트", deal: "매매", meta: "114.48㎡ · 302동 저/31층", price: "6억 8,000만", tag: "입주협의", tagClass: "b-warm", desc: "식세기, 중문 설치, 생활 편리한 인기 단지입니다." },
+  { id: "nb7", title: "진주혁신도시중흥S-클래스센트럴시티3단지", area: "충무공동", category: "아파트", deal: "매매", meta: "114.48㎡ · 301동 중/27층", price: "7억", tag: "2월 입주", tagClass: "b-warm", desc: "시스템에어컨 2대, 2월 입주 가능합니다." },
+  { id: "nb8", title: "진주혁신도시중흥S-클래스센트럴시티3단지", area: "충무공동", category: "아파트", deal: "매매", meta: "112.27㎡ · 301동 중/27층", price: "7억 2,000만", tag: "컨디션 깔끔", tagClass: "b-butter", desc: "내부 상태 깔끔, 생활 편리, 입주 협의 가능합니다." },
+  { id: "nb9", title: "진주혁신도시중흥S-클래스센트럴시티3단지", area: "충무공동", category: "아파트", deal: "매매", meta: "112.27㎡ · 301동 고/27층", price: "7억 3,000만", tag: "시스템에어컨풀", tagClass: "b-sage", desc: "고층, 시스템에어컨 풀옵션, 입주 협의 가능합니다." },
+  { id: "nb10", title: "라온프라이빗", area: "충무공동", category: "아파트", deal: "매매", meta: "111.54㎡ · 201동 17/25층", price: "6억 8,000만", tag: "A타입 고층", tagClass: "b-butter", desc: "A타입, 입주 여유 있고 컨디션 깔끔한 매물입니다." },
+  { id: "nb11", title: "진주혁신도시대방노블랜드더캐슬", area: "충무공동", category: "아파트", deal: "매매", meta: "129.57㎡ · 107동 고/22층", price: "8억 7,000만", tag: "공실·뻥뷰", tagClass: "b-sage", desc: "시스템에어컨 5대, 공실, 뻥뷰, 즉시 입주 가능합니다." },
+  { id: "nb12", title: "진주혁신도시중흥S-클래스더프라임", area: "충무공동", category: "아파트", deal: "매매", meta: "125.18㎡ · 103동 17/20층", price: "7억 5,000만", tag: "탑층·절충", tagClass: "b-terra", desc: "탑층, 절충 가능, 즉시 입주 가능, 컨디션 깔끔합니다." },
+  { id: "nb13", title: "휴앤인엘리시움(주상복합)", area: "충무공동", category: "아파트", deal: "매매", meta: "118.88㎡ · 101동 중/27층", price: "6억 2,000만", tag: "전망 우수", tagClass: "b-butter", desc: "전망 안정적으로 보이는 집, 컨디션 깔끔, 에어컨 3대." },
+  { id: "nb14", title: "한림풀에버", area: "충무공동", category: "아파트", deal: "매매", meta: "112.84㎡ · 105동 2/20층", price: "5억 6,000만", tag: "부분리모델링", tagClass: "b-sage", desc: "부분 리모델링, 투인원 에어컨, 입주 협의 가능합니다." },
+  { id: "nb15", title: "한림풀에버 (최신 리모델링)", area: "충무공동", category: "아파트", deal: "매매", meta: "112.84㎡ · 115동 저/18층", price: "6억", tag: "리모델링", tagClass: "b-sage", desc: "리모델링 현재 진행 중! 최신 리모델링, 입주 협의 가능합니다." },
+  { id: "nb16", title: "진주혁신더힐", area: "충무공동", category: "아파트", deal: "매매", meta: "111.88㎡ · 502동 고/20층", price: "5억 4,000만", tag: "남향 고층", tagClass: "b-butter", desc: "2월 입주 협의 가능, 남향, 개방감 나오는 고층 매물입니다." },
+  { id: "nb17", title: "혁신도시LH9단지", area: "충무공동", category: "아파트", deal: "매매", meta: "82.44㎡ · 901동 고/23층", price: "4억 5,000만", tag: "로얄 고층 뻥뷰", tagClass: "b-butter", desc: "로얄 고층 뻥뷰! 컨디션 좋고 전망 좋은 세대입니다." },
+  { id: "nb18", title: "혁신도시LH8단지", area: "충무공동", category: "아파트", deal: "매매", meta: "84.64㎡ · 806동 25/25층", price: "4억 5,000만", tag: "탑층·임차승계", tagClass: "b-warm", desc: "25층 탑층, 임차 승계 조건 매물입니다." },
+  { id: "nb19", title: "신진주라비에데시앙 (급매)", area: "가좌동", category: "아파트", deal: "매매", meta: "112.66㎡ · 111동 14/15층", price: "7억 1,000만", tag: "급매·풀옵션", tagClass: "b-terra", desc: "급매! 시스템에어컨 풀, 타일, 실링팬 등 풀옵션 세대입니다." },
+  { id: "nb20", title: "신진주라비에데시앙", area: "가좌동", category: "아파트", deal: "매매", meta: "112.66㎡ · 104동 저/19층", price: "7억 3,000만", tag: "풀옵션", tagClass: "b-butter", desc: "시스템에어컨 풀, 풀옵션, 입주 협의 가능합니다." },
+  { id: "nb21", title: "신진주라비에데시앙", area: "가좌동", category: "아파트", deal: "매매", meta: "112.66㎡ · 109동 중/15층", price: "7억 5,000만", tag: "옵션다수", tagClass: "b-butter", desc: "에어컨 풀, 실링팬, 간접등, 바닥 타일 등 옵션 다수입니다." },
+  { id: "nb22", title: "포레나신진주(주상복합)", area: "가좌동", category: "아파트", deal: "매매", meta: "119.5㎡ · 102동 고/37층", price: "6억 3,000만", tag: "화이트톤·고층", tagClass: "b-sage", desc: "에어컨 풀, 수납강화형, 화이트톤 필름 시공 세대입니다." },
+  { id: "nb23", title: "초전 이지더원 (탑층)", area: "초전동", category: "아파트", deal: "매매", meta: "144.67㎡ · 502동 20/20층", price: "7억 5,000만", tag: "탑층·에어컨3", tagClass: "b-terra", desc: "탑층, 시스템에어컨 3대, 간접조명 등 깔끔합니다." },
+  { id: "nb24", title: "초전 이지더원", area: "초전동", category: "아파트", deal: "매매", meta: "109.49㎡ · 501동 저/20층", price: "5억 9,500만", tag: "조절가능", tagClass: "b-butter", desc: "조절 가능, 입주 협의 가능, 1인 거주로 컨디션 깔끔합니다." },
+  { id: "nb25", title: "초전 이지더원", area: "초전동", category: "아파트", deal: "매매", meta: "109.49㎡ · 502동 저/20층", price: "6억", tag: "입주여유", tagClass: "b-warm", desc: "입주 여유 있고 컨디션 깔끔한 세대입니다." },
+  { id: "nb26", title: "진주초장엠코타운더이스턴파크", area: "초전동", category: "아파트", deal: "매매", meta: "114.21㎡ · 308동 1/29층", price: "4억 9,000만", tag: "1층·단지뷰", tagClass: "b-sage", desc: "아이들 키우기 좋은 1층, 단지뷰 매물입니다." },
+  { id: "nb27", title: "센트럴웰가 (전세)", area: "가좌동", category: "전세", deal: "전세", meta: "114.63㎡ · 103동 고/33층", price: "전세 4억 7,000만", tag: "고층 뻥뷰", tagClass: "b-sage", desc: "고층 뻥뷰, 입주 협의 가능, 투인원 에어컨 포함입니다." },
+  { id: "nb28", title: "더샵진주피에르테 (전세)", area: "초전동", category: "전세", deal: "전세", meta: "131.41㎡ · 105동 고/28층", price: "전세 6억 5,000만", tag: "조율가능", tagClass: "b-butter", desc: "조율 가능, 시스템에어컨 풀, 중문 설치된 고층 전세입니다." },
+  { id: "nb29", title: "진주혁신도시중흥S-클래스더퍼스트 (월세)", area: "충무공동", category: "월세", deal: "월세", meta: "123.41㎡ · 602동 고/19층", price: "4억 / 월 150만", tag: "에어컨풀", tagClass: "b-warm", desc: "시스템에어컨 풀옵션, 입주 협의 가능합니다." },
+  { id: "nb30", title: "라온프라이빗 (월세)", area: "충무공동", category: "월세", deal: "월세", meta: "111.54㎡ · 202동 중/25층", price: "2억 / 월 130만", tag: "즉시입주", tagClass: "b-butter", desc: "내부 컨디션 좋고 즉시 입주 가능한 월세입니다." },
+  { id: "nb31", title: "충무공동 단지내상가 (월세)", area: "충무공동", category: "월세", deal: "월세", meta: "상가점포 · 25.73㎡", price: "1,000 / 월 60만", tag: "즉시입주", tagClass: "b-terra", desc: "GS마트 앞, 즉시 입주, 바닥·천장·에어컨 되어 있습니다." }
+];
+
+let state = { type: "all", area: "all", query: "", mode: "sell", admin: false, draftPhoto: "" };
+
+const DEFAULT_KAKAO_URL = "https://open.kakao.com/o/sCpE6Hqh";
+
+function getKakaoUrl() {
+  return localStorage.getItem("obanjang_kakao_url") || DEFAULT_KAKAO_URL;
+}
+
+function saveKakaoUrl() {
+  const val = document.getElementById("kakaoUrlInput").value.trim();
+  if (val) {
+    localStorage.setItem("obanjang_kakao_url", val);
+    showToast("카카오톡 오픈채팅 링크를 저장했어요!");
+  } else {
+    localStorage.removeItem("obanjang_kakao_url");
+    showToast("카톡 링크를 비웠어요");
+  }
+}
+
+function loadAllProperties() {
+  const custom = [];
+  const overrides = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k) continue;
+    if (k.startsWith("obanjang_custom_")) {
+      try { custom.push(JSON.parse(localStorage.getItem(k))); } catch {}
+    } else if (k.startsWith("obanjang_ov_")) {
+      const id = k.replace("obanjang_ov_", "");
+      try { overrides[id] = JSON.parse(localStorage.getItem(k)); } catch {}
+    }
+  }
+  custom.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const mergedDefaults = DEFAULT_PROPERTIES.map(p => overrides[p.id] ? { ...p, ...overrides[p.id] } : p)
+    .filter(p => !p.deleted);
+  const activeCustom = custom.filter(p => !p.deleted);
+  return [...activeCustom, ...mergedDefaults];
+}
+
+function renderList() {
+  const all = loadAllProperties();
+  const q = state.query.trim().toLowerCase();
+  const filtered = all.filter(p => {
+    const okType = state.type === "all" || p.category === state.type || p.deal === state.type;
+    const okArea = state.area === "all" || p.area === state.area;
+    const okQ = !q || (p.title + " " + p.area + " " + (p.meta || "") + " " + p.desc + " " + p.price).toLowerCase().includes(q);
+    return okType && okArea && okQ;
+  });
+
+  document.getElementById("matchCount").textContent = filtered.length;
+  const grid = document.getElementById("propGrid");
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--ink-soft); background:#fff; border:1px solid var(--line); border-radius:18px;">조건에 맞는 매물이 없어요. '+ 매물 올리기'로 직접 등록하거나 조건을 바꿔보세요!</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <article class="prop-card ${p.sold ? "sold" : ""}" onclick="openDetail('${p.id}')">
+      <div>
+        ${p.photo ? `<img class="prop-thumb" src="${p.photo}" alt="매물 사진">` : ""}
+        <div class="prop-top">
+          <div class="badges">
+            ${p.sold ? `<span class="badge b-sold">거래완료</span>` : `<span class="badge ${p.tagClass || "b-butter"}">${p.tag || "추천매물"}</span>`}
+            <span class="badge b-warm">${p.deal}</span>
+          </div>
+          <span class="prop-area">${p.area}</span>
+        </div>
+        <h3 class="prop-title">${p.title}</h3>
+        ${p.meta ? `<div class="prop-meta">${p.meta}</div>` : ""}
+        <p class="prop-desc">${p.desc}</p>
+      </div>
+      <div>
+        <div class="prop-bottom">
+          <div class="prop-price">${p.sold ? "거래완료" : p.price}</div>
+          <div class="prop-link">자세히 보기 →</div>
+        </div>
+        ${state.admin ? `
+          <div class="admin-row" onclick="event.stopPropagation()">
+            <button class="adm-btn" type="button" onclick="openPropEditor('${p.id}')">✏️ 수정</button>
+            <button class="adm-btn" type="button" onclick="toggleSold('${p.id}')">${p.sold ? "🔄 판매중" : "✅ 거래완료"}</button>
+            <button class="adm-btn danger" type="button" onclick="deleteProp('${p.id}')">🗑️ 삭제</button>
+          </div>
+        ` : ""}
+      </div>
+    </article>
+  `).join("");
+}
+
+function getPropById(id) {
+  return loadAllProperties().find(x => x.id === id);
+}
+
+function savePropData(id, patch, isCustom) {
+  const key = (isCustom ? "obanjang_custom_" : "obanjang_ov_") + id;
+  let cur = {};
+  try { cur = JSON.parse(localStorage.getItem(key) || "{}"); } catch {}
+  localStorage.setItem(key, JSON.stringify({ ...cur, ...patch }));
+}
+
+function openPropEditor(id) {
+  const form = document.getElementById("propForm");
+  form.reset();
+  state.draftPhoto = "";
+  const preview = document.getElementById("pPhotoPreview");
+  preview.style.display = "none";
+
+  if (id) {
+    const p = getPropById(id);
+    if (!p) return;
+    document.getElementById("propModalTitle").textContent = "매물 수정하기";
+    document.getElementById("pEditId").value = p.id;
+    document.getElementById("pTitle").value = p.title;
+    document.getElementById("pArea").value = p.area;
+    document.getElementById("pCategory").value = p.category;
+    document.getElementById("pDeal").value = p.deal;
+    document.getElementById("pPrice").value = p.price;
+    document.getElementById("pTag").value = p.tag || "";
+    document.getElementById("pDesc").value = p.desc;
+    if (p.photo) {
+      state.draftPhoto = p.photo;
+      preview.src = p.photo;
+      preview.style.display = "block";
+    }
+  } else {
+    document.getElementById("propModalTitle").textContent = "새 매물 올리기";
+    document.getElementById("pEditId").value = "";
+  }
+  document.getElementById("propModal").classList.add("open");
+}
+
+function toggleSold(id) {
+  const p = getPropById(id);
+  if (!p) return;
+  const isCustom = id.startsWith("c_");
+  savePropData(id, { sold: !p.sold }, isCustom);
+  renderList();
+  showToast(p.sold ? "판매중으로 돌렸어요" : "거래완료로 표시했어요");
+}
+
+function deleteProp(id) {
+  const isCustom = id.startsWith("c_");
+  if (isCustom) {
+    localStorage.removeItem("obanjang_custom_" + id);
+  } else {
+    savePropData(id, { deleted: true }, false);
+  }
+  renderList();
+  showToast("매물을 삭제했어요");
+}
+
+document.getElementById("pPhotoInput").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const maxW = 720;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      state.draftPhoto = canvas.toDataURL("image/jpeg", 0.72);
+      const preview = document.getElementById("pPhotoPreview");
+      preview.src = state.draftPhoto;
+      preview.style.display = "block";
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("propForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const editId = document.getElementById("pEditId").value;
+  const isEdit = Boolean(editId);
+  const id = editId || ("c_" + Date.now());
+  const isCustom = id.startsWith("c_");
+  const payload = {
+    id,
+    title: document.getElementById("pTitle").value.trim(),
+    area: document.getElementById("pArea").value,
+    category: document.getElementById("pCategory").value,
+    deal: document.getElementById("pDeal").value,
+    price: document.getElementById("pPrice").value.trim(),
+    tag: document.getElementById("pTag").value.trim() || "추천매물",
+    tagClass: "b-butter",
+    desc: document.getElementById("pDesc").value.trim(),
+    photo: state.draftPhoto || undefined,
+    createdAt: isEdit ? (getPropById(id)?.createdAt || Date.now()) : Date.now()
+  };
+  savePropData(id, payload, isCustom);
+  closeModal("propModal");
+  renderList();
+  showToast(isEdit ? "매물 내용을 수정했어요!" : "새 매물이 피드에 올라갔어요!");
+});
+
+const adminToggleEl = document.getElementById("adminToggleBtn");
+if (adminToggleEl) {
+  adminToggleEl.onclick = () => {
+    state.admin = !state.admin;
+    adminToggleEl.classList.toggle("admin-on", state.admin);
+    adminToggleEl.textContent = state.admin ? "⚙️ 관리모드 ON" : "⚙️ 소장님 관리";
+    document.getElementById("adminBanner").classList.toggle("show", state.admin);
+    document.getElementById("kakaoUrlInput").value = getKakaoUrl();
+    renderList();
+  };
+}
+
+document.getElementById("hlStrip").addEventListener("click", e => {
+  const btn = e.target.closest("[data-type]");
+  if (!btn) return;
+  document.querySelectorAll("#hlStrip .hl-item[data-type]").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  state.type = btn.dataset.type;
+  renderList();
+});
+
+document.getElementById("areaChips").addEventListener("click", e => {
+  const btn = e.target.closest("[data-area]");
+  if (!btn) return;
+  document.querySelectorAll("#areaChips .area-chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  state.area = btn.dataset.area;
+  renderList();
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.query = e.target.value;
+  renderList();
+});
+
+function setMode(mode) {
+  state.mode = mode;
+  document.getElementById("tabSell").classList.toggle("active", mode === "sell");
+  document.getElementById("tabBuy").classList.toggle("active", mode === "buy");
+  document.getElementById("modalHeading").textContent = mode === "sell" ? "간편 매물 내놓기 (매도·임대)" : "맞춤 매물 찾기 (매수·임차)";
+  document.getElementById("fLocLabel").textContent = mode === "sell" ? "매물 소재지 (단지명 / 주소)" : "희망 지역·단지";
+  document.getElementById("fPriceLabel").textContent = mode === "sell" ? "희망 금액 (매매가 또는 보증금/월세)" : "예산 범위";
+}
+
+function openForm(mode, prefillLoc) {
+  setMode(mode || "sell");
+  if (prefillLoc) document.getElementById("fLoc").value = prefillLoc;
+  document.getElementById("formModal").classList.add("open");
+}
+
+function openDetail(id) {
+  const p = getPropById(id);
+  if (!p) return;
+  document.getElementById("dBadge").textContent = p.area + " · " + p.deal;
+  document.getElementById("dTitle").textContent = p.title;
+  document.getElementById("dArea").textContent = p.sold ? "거래완료" : (p.tag || "");
+  document.getElementById("dMeta").textContent = p.meta || "";
+  document.getElementById("dDesc").textContent = p.desc;
+  document.getElementById("dPrice").textContent = p.sold ? "거래완료" : p.price;
+  const imgEl = document.getElementById("dPhoto");
+  if (p.photo) {
+    imgEl.src = p.photo;
+    imgEl.style.display = "block";
+  } else {
+    imgEl.style.display = "none";
+  }
+  document.getElementById("dInquireBtn").onclick = () => {
+    closeModal("detailModal");
+    openForm("buy", p.title);
+  };
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+function getRequests() {
+  const items = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("obanjang_req_")) {
+      try { items.push(JSON.parse(localStorage.getItem(k))); } catch {}
+    }
+  }
+  return items.sort((a, b) => (b.id || "").localeCompare(a.id || ""));
+}
+
+function refreshReqCount() {
+  document.getElementById("reqCount").textContent = getRequests().length;
+}
+
+function buildInquiryText(r) {
+  return `[팔도오반장 ${r.mode}] ${r.category}(${r.deal}) · ${r.loc} / ${r.price} / ${r.name}(${r.phone})${r.note ? " / " + r.note : ""}`;
+}
+
+document.getElementById("inquiryForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const id = String(Date.now());
+  const item = {
+    id,
+    mode: state.mode === "sell" ? "매물 내놓기" : "매물 찾기",
+    category: document.getElementById("fCategory").value,
+    deal: document.getElementById("fDeal").value,
+    loc: document.getElementById("fLoc").value,
+    price: document.getElementById("fPrice").value,
+    name: document.getElementById("fName").value,
+    phone: document.getElementById("fPhone").value,
+    note: document.getElementById("fNote").value,
+    createdAt: new Date().toLocaleString("ko-KR")
+  };
+  localStorage.setItem("obanjang_req_" + id, JSON.stringify(item));
+  const summary = buildInquiryText(item);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(summary).catch(() => {});
+  }
+  e.target.reset();
+  closeModal("formModal");
+  refreshReqCount();
+  document.getElementById("openInboxBtn").click();
+  showToast("내용이 복사됐어요! 카톡 버튼을 눌러 바로 보내주세요");
+});
+
+document.getElementById("openInboxBtn").onclick = () => {
+  const list = getRequests();
+  const box = document.getElementById("inboxList");
+  const kUrl = getKakaoUrl();
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--ink-soft); font-size:13px;">아직 접수된 의뢰가 없어요. '매물 내놓기'를 눌러 테스트해 보세요!</div>`;
+  } else {
+    box.innerHTML = list.map(r => `
+      <div class="req-item">
+        <strong>[${r.mode}] ${r.category} · ${r.deal} — ${r.loc}</strong>
+        금액: ${r.price}<br>
+        의뢰인: ${r.name} (${r.phone})${r.note ? "<br>메모: " + r.note : ""}
+        <div style="font-size:11px; color:var(--ink-soft); margin-top:4px;">${r.createdAt}</div>
+        <div style="margin-top:8px; padding:8px 10px; background:var(--bg); border-radius:10px; font-size:11.5px; user-select:text; -webkit-user-select:text;">
+          ${buildInquiryText(r)}
+        </div>
+        ${kUrl ? `<div class="req-actions"><a class="kakao-send-btn" href="${kUrl}" target="_blank" rel="noopener">💬 카톡 오픈채팅 열기</a></div>` : `<div style="font-size:11px; color:var(--terracotta); margin-top:6px;">※ 위 내용을 길게 눌러 복사하거나, 채팅으로 카톡 오픈채팅 링크를 알려주시면 바로 연결 버튼이 붙어요.</div>`}
+      </div>
+    `).join("");
+  }
+  document.getElementById("inboxModal").classList.add("open");
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+document.querySelectorAll(".modal-backdrop").forEach(m => {
+  m.addEventListener("click", e => {
+    if (e.target === m) m.classList.remove("open");
+  });
+});
+
+renderList();
+refreshReqCount();
+</script>
+</body>
+</html>
