@@ -872,6 +872,7 @@
           <button class="area-chip" data-area="가좌동" type="button">가좌동</button>
           <button class="area-chip" data-area="초전동" type="button">초전동</button>
           <button class="area-chip" data-area="판문동" type="button">판문동</button>
+          <button class="area-chip" data-area="이현동" type="button">이현동</button>
           <button class="area-chip" data-area="상대동" type="button">상대동</button>
         </div>
       </div>
@@ -1122,6 +1123,12 @@
 <script>
 const DEFAULT_PROPERTIES = [
   { id: "p0", title: "💚 엘리프 진주 (판문지구)", area: "판문동", category: "분양권", deal: "분양권", meta: "판문동 242-1 일원 · 588세대", price: "12/18(금) 오픈 예정", tag: "사전 관심고객", tagClass: "b-sage", desc: "84B(타워형)·84C(판상형) 유니트 비교 상담 및 관심고객 사전 등록 안내 중입니다." },
+  { id: "p1", title: "포레나힐스테이트 진주 (59A타입)", area: "이현동", category: "분양권", deal: "분양권", meta: "102동 20층 이상 · 59A타입", price: "P 2,300만", tag: "분양권 상담가능", tagClass: "b-butter", desc: "이현동 1,032세대 브랜드 대단지 분양권 매물입니다. 상세 조건 상담 가능합니다." },
+  { id: "p2", title: "포레나힐스테이트 진주 (84B타입)", area: "이현동", category: "분양권", deal: "분양권", meta: "103동 고층 · 84B타입", price: "P 2,600만", tag: "고층·상담가능", tagClass: "b-butter", desc: "이현동 포레나힐스테이트 84B타입 고층 분양권 매물입니다. 상세 상담 가능합니다." },
+  { id: "p3", title: "포레나힐스테이트 진주 (84A타입)", area: "이현동", category: "분양권", deal: "분양권", meta: "101동 저층 · 84A타입", price: "P 1,800만", tag: "분양권 상담가능", tagClass: "b-sage", desc: "이현동 포레나힐스테이트 인기 84A타입 분양권 매물입니다. 상세 상담 가능합니다." },
+  { id: "p4", title: "레이크써밋웰가 (84A타입)", area: "판문동", category: "분양권", deal: "분양권", meta: "판문동 · 84A타입 로얄매물", price: "P 2,500만 ~", tag: "로얄매물", tagClass: "b-terra", desc: "판문동 레이크써밋웰가 84A타입 로얄 분양권 매물입니다. 상담 가능합니다." },
+  { id: "p5", title: "레이크써밋웰가 (84B타입)", area: "판문동", category: "분양권", deal: "분양권", meta: "판문동 · 84B타입", price: "P 800만 ~", tag: "분양권 상담가능", tagClass: "b-sage", desc: "판문동 레이크써밋웰가 84B타입 분양권 매물입니다. 부담 적은 프리미엄으로 상담 가능합니다." },
+  { id: "p6", title: "레이크써밋웰가 (78타입)", area: "판문동", category: "분양권", deal: "분양권", meta: "판문동 · 78타입", price: "P 1,200만 ~", tag: "분양권 상담가능", tagClass: "b-sage", desc: "판문동 레이크써밋웰가 78타입 분양권 매물입니다. 상세 조건 상담 가능합니다." },
   { id: "nb1", title: "진주혁신도시중흥S-클래스센트럴시티2단지", area: "충무공동", category: "아파트", deal: "매매", meta: "130.93㎡ · 203동 고/27층", price: "7억 6,000만", tag: "공원·사이강뷰", tagClass: "b-sage", desc: "시스템에어컨 2대, 공원뷰, 사이강뷰, 일조 좋은 로얄 세대입니다." },
   { id: "nb2", title: "진주혁신도시중흥S-클래스센트럴시티2단지", area: "충무공동", category: "아파트", deal: "매매", meta: "130.93㎡ · 203동 고/27층", price: "7억 8,000만", tag: "시스템에어컨풀", tagClass: "b-butter", desc: "시스템에어컨 풀옵션, 입주 협의 가능합니다." },
   { id: "nb3", title: "진주혁신도시중흥S-클래스센트럴시티2단지", area: "충무공동", category: "아파트", deal: "매매", meta: "130.93㎡ · 206동 11/32층", price: "8억", tag: "로얄강변뷰", tagClass: "b-sage", desc: "로얄 강변뷰, 시스템에어컨 풀옵션, 빠른 입주 가능합니다." },
