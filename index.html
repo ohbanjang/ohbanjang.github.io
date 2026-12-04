@@ -1077,6 +1077,11 @@
           <textarea id="fNote" rows="2" placeholder="예: 정상 입주 가능, 전세 안고 매매, 남향 로얄층 등"></textarea>
         </div>
 
+        <label style="display:flex; align-items:flex-start; gap:8px; margin:12px 0 14px; font-size:12px; color:var(--ink-soft); cursor:pointer; line-height:1.45;">
+          <input id="fAgree" type="checkbox" required style="width:16px; height:16px; margin-top:2px; accent-color:var(--terracotta); flex-shrink:0;">
+          <span><strong>[필수] 개인정보 수집·이용 동의</strong> — 성함·연락처는 매물 접수 및 상담 안내 목적으로만 사용되며 제3자에게 제공되지 않습니다. (매물 사진은 이어지는 카톡 창에서 바로 첨부하실 수 있어요!)</span>
+        </label>
+
         <button class="submit-btn" type="submit">접수하고 카톡으로 전달하기</button>
       </form>
     </div>
@@ -1525,6 +1530,12 @@ document.querySelectorAll(".modal-backdrop").forEach(m => {
 
 renderList();
 refreshReqCount();
+
+const urlParams = new URLSearchParams(window.location.search);
+const reqParam = urlParams.get("request");
+if (reqParam === "sell" || reqParam === "buy") {
+  openForm(reqParam);
+}
 </script>
 </body>
 </html>
