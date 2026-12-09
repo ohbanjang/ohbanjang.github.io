@@ -812,8 +812,8 @@
         </p>
 
         <div class="cta-pair">
-          <button class="btn-main btn-butter" type="button" onclick="openForm('sell')">🏠 매물 내놓기</button>
-          <button class="btn-main btn-ink" type="button" onclick="openForm('buy')">🔍 매물 찾아주세요</button>
+          <button class="btn-main btn-butter" type="button" onclick="openForm('sell')">🏠 집 내놓기</button>
+          <button class="btn-main btn-ink" type="button" onclick="openForm('buy')">🔍 집 구해드려요</button>
         </div>
 
         <div class="quick-links">
@@ -882,7 +882,7 @@
       </div>
 
       <div class="feed-head">
-        <div class="feed-title">현장 확인 매물 피드</div>
+        <div class="feed-title">직접 다녀온 매물 피드</div>
         <div class="feed-right">
           <div class="feed-count">총 <strong id="matchCount">0</strong>건</div>
         </div>
@@ -1018,7 +1018,7 @@
       <div class="modal-head">
         <div>
           <span class="modal-pill">팔도오반장 1:1 의뢰</span>
-          <h2 class="modal-title" id="modalHeading">간편 매물 내놓기 (매도·임대)</h2>
+          <h2 class="modal-title" id="modalHeading">간편하게 집 내놓기 (매도·임대)</h2>
           <p class="modal-sub">현장 기준으로 적정 시세를 함께 짚어 드립니다. (상세 동·호수 비공개)</p>
         </div>
         <button class="close-btn" type="button" onclick="closeModal('formModal')">×</button>
@@ -1408,7 +1408,7 @@ function setMode(mode) {
   state.mode = mode;
   document.getElementById("tabSell").classList.toggle("active", mode === "sell");
   document.getElementById("tabBuy").classList.toggle("active", mode === "buy");
-  document.getElementById("modalHeading").textContent = mode === "sell" ? "간편 매물 내놓기 (매도·임대)" : "맞춤 매물 찾기 (매수·임차)";
+  document.getElementById("modalHeading").textContent = mode === "sell" ? "간편하게 집 내놓기 (매도·임대)" : "맞춤 집 찾기 (매수·임차)";
   document.getElementById("fLocLabel").textContent = mode === "sell" ? "매물 소재지 (단지명 / 주소)" : "희망 지역·단지";
   document.getElementById("fPriceLabel").textContent = mode === "sell" ? "희망 금액 (매매가 또는 보증금/월세)" : "예산 범위";
 }
@@ -1470,7 +1470,7 @@ document.getElementById("inquiryForm").addEventListener("submit", e => {
   const id = String(Date.now());
   const item = {
     id,
-    mode: state.mode === "sell" ? "매물 내놓기" : "매물 찾기",
+    mode: state.mode === "sell" ? "집 내놓기" : "집 찾기",
     category: document.getElementById("fCategory").value,
     deal: document.getElementById("fDeal").value,
     loc: document.getElementById("fLoc").value,
@@ -1497,7 +1497,7 @@ document.getElementById("openInboxBtn").onclick = () => {
   const box = document.getElementById("inboxList");
   const kUrl = getKakaoUrl();
   if (!list.length) {
-    box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--ink-soft); font-size:13px;">아직 접수된 의뢰가 없어요. '매물 내놓기'를 눌러 테스트해 보세요!</div>`;
+    box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--ink-soft); font-size:13px;">아직 접수된 의뢰가 없어요. '집 내놓기'를 눌러 테스트해 보세요!</div>`;
   } else {
     box.innerHTML = list.map(r => `
       <div class="req-item">
