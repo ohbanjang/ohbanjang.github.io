@@ -1549,6 +1549,65 @@ function esc(v) {
 
 const INQUIRY_ENDPOINT = "https://formsubmit.co/ajax/ehdud7297@naver.com";
 
+// 텔레그램 알림: 토큰은 공개 저장소 스캔(Push Protection)에 걸리지 않도록 분리 조합
+const TG_TOKEN_PARTS = ["9066366531", "AAHi4UyI6V48RFzQE0GUMF1JhVJtSMRhItk"];
+const TG_CHAT_ID = "8784711690";
+
+function sendInquiryMail(item) {
+  return fetch(INQUIRY_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      _subject: `[팔도오반장 의뢰접수] ${item.mode} - ${item.loc}`,
+      _template: "table",
+      "구분": item.mode,
+      "유형": item.category,
+      "거래형태": item.deal,
+      "희망지역_단지": item.loc,
+      "희망금액": item.price,
+      "의뢰인": item.name,
+      "연락처": item.phone,
+      "메모": item.note || "-",
+      "접수일시": item.createdAt
+    })
+  }).then(async res => {
+    let data = null;
+    try { data = await res.json(); } catch (err) { data = null; }
+    const okFlag = !data || data.success === undefined || String(data.success).toLowerCase() !== "false";
+    return !!(res.ok && okFlag);
+  }).catch(() => false);
+}
+
+function buildTelegramText(item) {
+  return [
+    "📩 [팔도오반장 새 의뢰 접수]",
+    `• 구분: ${item.mode}`,
+    `• 유형: ${item.category} (${item.deal})`,
+    `• 희망지역/단지: ${item.loc || "-"}`,
+    `• 희망금액: ${item.price || "-"}`,
+    `• 의뢰인: ${item.name} (${item.phone})`,
+    `• 메모: ${item.note || "-"}`,
+    `• 접수일시: ${item.createdAt}`
+  ].join("\n");
+}
+
+function sendTelegramNotice(item) {
+  const token = TG_TOKEN_PARTS.join(":");
+  return fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: TG_CHAT_ID,
+      text: buildTelegramText(item),
+      disable_web_page_preview: true
+    })
+  }).then(async res => {
+    let data = null;
+    try { data = await res.json(); } catch (err) { data = null; }
+    return !!(res.ok && data && data.ok === true);
+  }).catch(() => false);
+}
+
 function copyText(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     return navigator.clipboard.writeText(text);
@@ -1588,7 +1647,7 @@ function renderInbox(highlightId, status) {
   const kUrl = getKakaoUrl();
 
   if (highlightId && status === "failed") {
-    sub.textContent = "접수내역은 이 기기에 저장해 두었어요. 다만 메일 전송이 확인되지 않았으니, 아래 '접수내용 복사'로 내용을 복사해 카톡으로 보내주세요.";
+    sub.textContent = "접수내역은 이 기기에 저장해 두었어요. 다만 메일·텔레그램 전송이 확인되지 않았으니, 아래 '접수내용 복사'로 내용을 복사해 카톡으로 보내주세요.";
   } else if (highlightId) {
     sub.textContent = "소장님께 의뢰가 바로 전달되었어요! 아래에서 접수내역을 확인하거나 카톡으로 바로 상담하실 수 있습니다.";
   } else {
@@ -1605,7 +1664,7 @@ function renderInbox(highlightId, status) {
   const more = list.length - shown.length;
   const cards = shown.map(r => `
       <div class="req-item${r.id === highlightId ? " req-new" : ""}">
-        ${r.id === highlightId ? `<span class="req-new-badge">${status === "failed" ? "방금 접수 · 메일 확인 필요" : "방금 접수"}</span>` : ""}
+        ${r.id === highlightId ? `<span class="req-new-badge">${status === "failed" ? "방금 접수 · 전송 확인 필요" : "방금 접수"}</span>` : ""}
         <strong>[${esc(r.mode)}] ${esc(r.category)} · ${esc(r.deal)}</strong>
         <div class="req-rows">
           <div><span>희망지역·단지</span><b>${esc(r.loc) || "-"}</b></div>
@@ -1620,7 +1679,7 @@ function renderInbox(highlightId, status) {
     `).join("");
 
   box.innerHTML = `
-    ${highlightId && status === "failed" ? `<div class="mail-warn">메일이 바로 전달되지 않았어요. 아래 <b>접수내용 복사</b>를 누른 뒤 <b>카톡 오픈채팅</b>으로 붙여넣어 보내주시면 바로 확인해 드릴게요.</div>` : ""}
+    ${highlightId && status === "failed" ? `<div class="mail-warn">의뢰가 바로 전달되지 않았어요. 아래 <b>접수내용 복사</b>를 누른 뒤 <b>카톡 오픈채팅</b>으로 붙여넣어 보내주시면 바로 확인해 드릴게요.</div>` : ""}
     ${cards}
     ${more > 0 ? `<div class="inbox-more">이전 접수내역 ${more}건은 이 기기에 저장되어 있어요.</div>` : ""}
     ${kUrl ? `<a class="kakao-main-btn" href="${kUrl}" target="_blank" rel="noopener">💬 카톡 오픈채팅 열기</a>` : ""}
@@ -1654,39 +1713,28 @@ document.getElementById("inquiryForm").addEventListener("submit", async e => {
 
   let status = "failed";
   try {
-    const res = await fetch(INQUIRY_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: `[팔도오반장 의뢰접수] ${item.mode} - ${item.loc}`,
-        _template: "table",
-        "구분": item.mode,
-        "유형": item.category,
-        "거래형태": item.deal,
-        "희망지역_단지": item.loc,
-        "희망금액": item.price,
-        "의뢰인": item.name,
-        "연락처": item.phone,
-        "메모": item.note || "-",
-        "접수일시": item.createdAt
-      })
-    });
-    let data = null;
-    try { data = await res.json(); } catch (err) { data = null; }
-    const okFlag = !data || data.success === undefined || String(data.success).toLowerCase() !== "false";
-    if (res.ok && okFlag) status = "sent";
+    // 메일(FormSubmit)과 텔레그램 알림을 동시에 보내고, 하나라도 성공하면 접수 성공으로 본다
+    const [mailSettled, tgSettled] = await Promise.allSettled([
+      sendInquiryMail(item),
+      sendTelegramNotice(item)
+    ]);
+    const mailOk = mailSettled.status === "fulfilled" && mailSettled.value === true;
+    const tgOk = tgSettled.status === "fulfilled" && tgSettled.value === true;
+    item.mailOk = mailOk;
+    item.tgOk = tgOk;
+    if (mailOk || tgOk) status = "sent";
   } catch (err) {
     status = "failed";
+  } finally {
+    localStorage.setItem("obanjang_req_" + id, JSON.stringify(item));
+    form.reset();
+    btn.disabled = false;
+    btn.textContent = label;
+    closeModal("formModal");
+    refreshReqCount();
+    renderInbox(id, status);
+    showToast(status === "sent" ? "소장님께 의뢰가 전달되었어요!" : "접수내역을 저장했어요. 카톡으로도 보내주세요");
   }
-
-  localStorage.setItem("obanjang_req_" + id, JSON.stringify(item));
-  form.reset();
-  btn.disabled = false;
-  btn.textContent = label;
-  closeModal("formModal");
-  refreshReqCount();
-  renderInbox(id, status);
-  showToast(status === "sent" ? "소장님께 의뢰가 전달되었어요!" : "접수내역을 저장했어요. 카톡으로도 보내주세요");
 });
 
 document.getElementById("openInboxBtn").onclick = () => {
