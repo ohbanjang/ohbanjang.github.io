@@ -1541,6 +1541,12 @@ function buildInquiryText(r) {
   return `[팔도오반장 ${r.mode}] ${r.category}(${r.deal}) · ${r.loc} / ${r.price} / ${r.name}(${r.phone})${r.note ? " / " + r.note : ""}`;
 }
 
+function esc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
 const INQUIRY_ENDPOINT = "https://formsubmit.co/ajax/ehdud7297@naver.com";
 
 function copyText(text) {
@@ -1600,14 +1606,14 @@ function renderInbox(highlightId, status) {
   const cards = shown.map(r => `
       <div class="req-item${r.id === highlightId ? " req-new" : ""}">
         ${r.id === highlightId ? `<span class="req-new-badge">${status === "failed" ? "방금 접수 · 메일 확인 필요" : "방금 접수"}</span>` : ""}
-        <strong>[${r.mode}] ${r.category} · ${r.deal}</strong>
+        <strong>[${esc(r.mode)}] ${esc(r.category)} · ${esc(r.deal)}</strong>
         <div class="req-rows">
-          <div><span>희망지역·단지</span><b>${r.loc || "-"}</b></div>
-          <div><span>희망금액</span><b>${r.price || "-"}</b></div>
-          <div><span>의뢰인</span><b>${r.name || "-"}</b></div>
-          <div><span>연락처</span><b>${r.phone || "-"}</b></div>
-          ${r.note ? `<div><span>메모</span><b>${r.note}</b></div>` : ""}
-          <div><span>접수일시</span><b>${r.createdAt || "-"}</b></div>
+          <div><span>희망지역·단지</span><b>${esc(r.loc) || "-"}</b></div>
+          <div><span>희망금액</span><b>${esc(r.price) || "-"}</b></div>
+          <div><span>의뢰인</span><b>${esc(r.name) || "-"}</b></div>
+          <div><span>연락처</span><b>${esc(r.phone) || "-"}</b></div>
+          ${r.note ? `<div><span>메모</span><b>${esc(r.note)}</b></div>` : ""}
+          <div><span>접수일시</span><b>${esc(r.createdAt) || "-"}</b></div>
         </div>
         <button class="copy-btn" type="button" onclick="copyReqText('${r.id}')">📋 접수내용 복사</button>
       </div>
