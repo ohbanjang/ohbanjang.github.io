@@ -744,7 +744,82 @@
     margin-bottom: 10px;
     font-size: 13px;
   }
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
   .req-item strong { display: block; margin-bottom: 3px; }
+  .req-item.req-new {
+    border-color: var(--terracotta);
+    box-shadow: 0 0 0 3px rgba(200, 110, 80, 0.12);
+  }
+  .req-new-badge {
+    display: inline-block;
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .req-rows { margin: 6px 0 2px; }
+  .req-rows > div {
+    display: flex;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 1px dashed var(--line);
+    word-break: break-all;
+  }
+  .req-rows > div:last-child { border-bottom: none; }
+  .req-rows > div > span {
+    flex: 0 0 78px;
+    color: var(--ink-soft);
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+  .copy-btn {
+    width: 100%;
+    margin-top: 9px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .kakao-main-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--kakao);
+    color: #191919;
+    text-align: center;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-decoration: none;
+    margin-top: 12px;
+  }
+  .mail-warn {
+    background: #FFF4EC;
+    border: 1px solid #F0C4A8;
+    color: #8A3B12;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .inbox-more {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 4px 0 2px;
+  }
   .req-actions {
     display: flex;
     gap: 6px;
@@ -1083,7 +1158,7 @@
           <span><strong>[필수] 개인정보 수집·이용 동의</strong> — 성함·연락처는 매물 접수 및 상담 안내 목적으로만 사용되며 제3자에게 제공되지 않습니다. (매물 사진은 이어지는 카톡 창에서 바로 첨부하실 수 있어요!)</span>
         </label>
 
-        <button class="submit-btn" type="submit">접수하고 카톡으로 전달하기</button>
+        <button class="submit-btn" type="submit" id="inquirySubmitBtn">의뢰 접수하기</button>
       </form>
     </div>
   </div>
@@ -1118,9 +1193,9 @@
     <div class="modal">
       <div class="modal-head">
         <div>
-          <span class="modal-pill">의뢰함 · 카톡 연결</span>
-          <h2 class="modal-title">접수된 의뢰 목록</h2>
-          <p class="modal-sub">각 의뢰의 '카톡으로 보내기'를 누르면 내용이 복사되고 카톡 상담으로 바로 연결돼요.</p>
+          <span class="modal-pill">접수 완료 · 의뢰함</span>
+          <h2 class="modal-title">의뢰 접수내역</h2>
+          <p class="modal-sub" id="inboxSub">소장님께 의뢰가 바로 전달되었어요! 아래에서 접수내역을 확인하거나 카톡으로 바로 상담하실 수 있습니다.</p>
         </div>
         <button class="close-btn" type="button" onclick="closeModal('inboxModal')">×</button>
       </div>
@@ -1466,8 +1541,97 @@ function buildInquiryText(r) {
   return `[팔도오반장 ${r.mode}] ${r.category}(${r.deal}) · ${r.loc} / ${r.price} / ${r.name}(${r.phone})${r.note ? " / " + r.note : ""}`;
 }
 
-document.getElementById("inquiryForm").addEventListener("submit", e => {
+const INQUIRY_ENDPOINT = "https://formsubmit.co/ajax/ehdud7297@naver.com";
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return Promise.reject(new Error("clipboard unsupported"));
+}
+
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyReqText(id) {
+  const r = getRequests().find(x => x.id === id);
+  if (!r) return;
+  const text = buildInquiryText(r);
+  copyText(text).then(
+    () => showToast("접수내용을 복사했어요!"),
+    () => showToast(legacyCopy(text) ? "접수내용을 복사했어요!" : "복사가 안 되면 내용을 길게 눌러 선택해 주세요")
+  );
+}
+
+function renderInbox(highlightId, status) {
+  const list = getRequests();
+  const box = document.getElementById("inboxList");
+  const sub = document.getElementById("inboxSub");
+  const kUrl = getKakaoUrl();
+
+  if (highlightId && status === "failed") {
+    sub.textContent = "접수내역은 이 기기에 저장해 두었어요. 다만 메일 전송이 확인되지 않았으니, 아래 '접수내용 복사'로 내용을 복사해 카톡으로 보내주세요.";
+  } else if (highlightId) {
+    sub.textContent = "소장님께 의뢰가 바로 전달되었어요! 아래에서 접수내역을 확인하거나 카톡으로 바로 상담하실 수 있습니다.";
+  } else {
+    sub.textContent = "접수하신 의뢰 내역이에요. 필요하시면 접수내용을 복사해 카톡으로 상담하실 수 있습니다.";
+  }
+
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--ink-soft); font-size:13px;">아직 접수된 의뢰가 없어요. '집 내놓기'를 눌러 접수해 보세요!</div>`;
+    document.getElementById("inboxModal").classList.add("open");
+    return;
+  }
+
+  const shown = list.slice(0, 3);
+  const more = list.length - shown.length;
+  const cards = shown.map(r => `
+      <div class="req-item${r.id === highlightId ? " req-new" : ""}">
+        ${r.id === highlightId ? `<span class="req-new-badge">${status === "failed" ? "방금 접수 · 메일 확인 필요" : "방금 접수"}</span>` : ""}
+        <strong>[${r.mode}] ${r.category} · ${r.deal}</strong>
+        <div class="req-rows">
+          <div><span>희망지역·단지</span><b>${r.loc || "-"}</b></div>
+          <div><span>희망금액</span><b>${r.price || "-"}</b></div>
+          <div><span>의뢰인</span><b>${r.name || "-"}</b></div>
+          <div><span>연락처</span><b>${r.phone || "-"}</b></div>
+          ${r.note ? `<div><span>메모</span><b>${r.note}</b></div>` : ""}
+          <div><span>접수일시</span><b>${r.createdAt || "-"}</b></div>
+        </div>
+        <button class="copy-btn" type="button" onclick="copyReqText('${r.id}')">📋 접수내용 복사</button>
+      </div>
+    `).join("");
+
+  box.innerHTML = `
+    ${highlightId && status === "failed" ? `<div class="mail-warn">메일이 바로 전달되지 않았어요. 아래 <b>접수내용 복사</b>를 누른 뒤 <b>카톡 오픈채팅</b>으로 붙여넣어 보내주시면 바로 확인해 드릴게요.</div>` : ""}
+    ${cards}
+    ${more > 0 ? `<div class="inbox-more">이전 접수내역 ${more}건은 이 기기에 저장되어 있어요.</div>` : ""}
+    ${kUrl ? `<a class="kakao-main-btn" href="${kUrl}" target="_blank" rel="noopener">💬 카톡 오픈채팅 열기</a>` : ""}
+    <div style="font-size:11px; color:var(--ink-soft); text-align:center; margin-top:8px; line-height:1.5;">매물 사진은 카톡 오픈채팅에서 바로 보내주시면 돼요.</div>
+  `;
+  document.getElementById("inboxModal").classList.add("open");
+}
+
+document.getElementById("inquiryForm").addEventListener("submit", async e => {
   e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById("inquirySubmitBtn");
+  if (btn.disabled) return;
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+
   const id = String(Date.now());
   const item = {
     id,
@@ -1481,39 +1645,46 @@ document.getElementById("inquiryForm").addEventListener("submit", e => {
     note: document.getElementById("fNote").value,
     createdAt: new Date().toLocaleString("ko-KR")
   };
-  localStorage.setItem("obanjang_req_" + id, JSON.stringify(item));
-  const summary = buildInquiryText(item);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(summary).catch(() => {});
+
+  let status = "failed";
+  try {
+    const res = await fetch(INQUIRY_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: `[팔도오반장 의뢰접수] ${item.mode} - ${item.loc}`,
+        _template: "table",
+        "구분": item.mode,
+        "유형": item.category,
+        "거래형태": item.deal,
+        "희망지역_단지": item.loc,
+        "희망금액": item.price,
+        "의뢰인": item.name,
+        "연락처": item.phone,
+        "메모": item.note || "-",
+        "접수일시": item.createdAt
+      })
+    });
+    let data = null;
+    try { data = await res.json(); } catch (err) { data = null; }
+    const okFlag = !data || data.success === undefined || String(data.success).toLowerCase() !== "false";
+    if (res.ok && okFlag) status = "sent";
+  } catch (err) {
+    status = "failed";
   }
-  e.target.reset();
+
+  localStorage.setItem("obanjang_req_" + id, JSON.stringify(item));
+  form.reset();
+  btn.disabled = false;
+  btn.textContent = label;
   closeModal("formModal");
   refreshReqCount();
-  document.getElementById("openInboxBtn").click();
-  showToast("내용이 복사됐어요! 카톡 버튼을 눌러 바로 보내주세요");
+  renderInbox(id, status);
+  showToast(status === "sent" ? "소장님께 의뢰가 전달되었어요!" : "접수내역을 저장했어요. 카톡으로도 보내주세요");
 });
 
 document.getElementById("openInboxBtn").onclick = () => {
-  const list = getRequests();
-  const box = document.getElementById("inboxList");
-  const kUrl = getKakaoUrl();
-  if (!list.length) {
-    box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--ink-soft); font-size:13px;">아직 접수된 의뢰가 없어요. '집 내놓기'를 눌러 테스트해 보세요!</div>`;
-  } else {
-    box.innerHTML = list.map(r => `
-      <div class="req-item">
-        <strong>[${r.mode}] ${r.category} · ${r.deal} — ${r.loc}</strong>
-        금액: ${r.price}<br>
-        의뢰인: ${r.name} (${r.phone})${r.note ? "<br>메모: " + r.note : ""}
-        <div style="font-size:11px; color:var(--ink-soft); margin-top:4px;">${r.createdAt}</div>
-        <div style="margin-top:8px; padding:8px 10px; background:var(--bg); border-radius:10px; font-size:11.5px; user-select:text; -webkit-user-select:text;">
-          ${buildInquiryText(r)}
-        </div>
-        ${kUrl ? `<div class="req-actions"><a class="kakao-send-btn" href="${kUrl}" target="_blank" rel="noopener">💬 카톡 오픈채팅 열기</a></div>` : `<div style="font-size:11px; color:var(--terracotta); margin-top:6px;">※ 위 내용을 길게 눌러 복사하거나, 채팅으로 카톡 오픈채팅 링크를 알려주시면 바로 연결 버튼이 붙어요.</div>`}
-      </div>
-    `).join("");
-  }
-  document.getElementById("inboxModal").classList.add("open");
+  renderInbox();
 };
 
 function showToast(msg) {
